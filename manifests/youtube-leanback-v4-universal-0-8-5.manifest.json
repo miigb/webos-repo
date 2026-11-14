@@ -1,0 +1,15 @@
+{
+  "id": "youtube.leanback.v4",
+  "version": "0.8.5",
+  "type": "web",
+  "title": "YouTube AdFree (Universal Web v0.8.5)",
+  "appDescription": "Working Universal Web release (v0.8.5) for LG webOS 3.0-6.0 with Hover Video Previews (Sound & Resume), AdBlock, SponsorBlock, and webOS 6 Spatial Navigation speedups.",
+  "iconUri": "https://miigb.github.io/webos-repo/icons/youtube.leanback.v4_0.8.5_all.png",
+  "sourceUrl": "https://github.com/NicholasBly/youtube-webos",
+  "rootRequired": false,
+  "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/youtube.leanback.v4_0.8.5_all.ipk?v=c4543a5c",
+  "ipkHash": {
+    "sha256": "c4543a5c4d1b7cb6b61984943a0a96ee6664d3f706237c524ce027779a0d3100"
+  },
+  "ipkSize": 108874
+}

@@ -55,23 +55,33 @@
 
 ---
 
-## 3. Updating YouTube AdFree (`youtube.leanback.v4` Universal Web) with Hover Video Previews
+## 3. YouTube AdFree Architecture & Rules (Cobalt v2.0.1 Native vs Universal Web v0.8.5)
 
-Whenever a new release of `NicholasBly/youtube-webos` comes out (`0.8.5+`), **NEVER download and publish the upstream `.ipk` unpatched**, because upstream `0.7.7+` replaced `_TV_O18/$firmwareVersion$` with `_TV_$chipSetName$/$firmwareVersion$` (which causes YouTube's server to disable hover video previews on `K7LP` sets) and defaults `forcePreviews` to `"disabled"`.
+### Primary Client: Starterless Native Cobalt (`v2.0.1` ARM)
+- **Package**: `youtube.leanback.v4_2.0.1_arm.ipk` (upstream: `RF1705/youtube-webos-cobalt-adfree`).
+- **Why It Is Required (November 2026 SABR / poToken Enforcement)**:
+  - Google activated strict server-side SABR streaming (`serverAbrStreamingUrl` + `poToken` attestation).
+  - Chromium 79 WebView on webOS 6.0 cannot pass botguard/poToken attestation challenges for signed-in Google accounts, abruptly halting video playback at 30-60s with an HTTP 403 / "undefined" error and a QR code.
+  - Native Cobalt uses Google's Starboard C++ media pipeline rather than Chromium WebView, natively satisfying YouTube TV client requirements with zero playback drops on signed-in accounts.
+- **Why v2.0.1 Works on K7LP (Fixing Issue #68 Crash)**:
+  - Earlier Cobalt builds (`v1.1.6` and `v1.2.1`) crashed immediately on startup on the user's LG TV (`55UP77006LB`, Realtek RTD2874 / `k7lp` board, firmware `03.53.45`) due to launcher starter script incompatibilities.
+  - Release `v2.0.1` is **Starterless**: it eliminates the wrapper process and directly executes the native Starboard runtime (`starboard/libcobalt.so`), running cleanly without startup crashes.
+- **Mandatory Installation Rule (Clean Uninstall First)**:
+  - Always cleanly remove any older `youtube.leanback.v4` package and the stock LG YouTube app (`ares-install -r youtube.leanback.v4`) before installing `v2.0.1` to prevent package manager collisions or storage namespace locks.
 
-Always run the automated updater and hover-preview patcher script:
-```bash
-python3 /Users/miguelbrito/Development/DS218/webos-repo/scripts/update_youtube_adfree.py --install --push
-```
-Or for a specific tag (e.g., `v0.8.5` or `v0.8.5-b2`):
-```bash
-python3 /Users/miguelbrito/Development/DS218/webos-repo/scripts/update_youtube_adfree.py --tag v0.8.5 --install --push
-```
-What `scripts/update_youtube_adfree.py` does automatically:
-1. Fetches the Universal Web (`_all.ipk` for webOS 3.0-6.0) asset from `NicholasBly/youtube-webos`.
-2. Patches `appinfo.json` inside `data.tar.gz` to restore `_TV_O18/$firmwareVersion$` in `vendorExtension.userAgent` and `"wolwowlan": true`.
-3. Patches `webOSUserScripts/userScript.js` with a version-agnostic bootstrap IIFE that forces `forcePreviews: "force_on"` and writes a valid non-expiring `{data: true, creation, expiration}` envelope across `yt.leanback.default::inline-playback-enabled` and all signed-in `yt.leanback.<id>::inline-playback-enabled` profile namespaces at startup, 1000ms, and 2600ms.
-4. Updates `/Users/miguelbrito/Downloads/Software/webOS/`, `webos-repo/packages/`, `webos-repo/manifests/`, `apps.json`, and `api/apps.json` (with `?v=<sha256[:8]>` cache-busters so Homebrew Channel never hits a stale GitHub Pages cache), installs onto the TV, and pushes to GitHub.
+### Secondary Client: Universal Web (`v0.8.5` All)
+- **Package**: `youtube.leanback.v4_0.8.5_all.ipk` (upstream: `NicholasBly/youtube-webos`).
+- Maintained in the repository as a lightweight web alternative (ideal for guest mode or unauthenticated viewing).
+- Whenever a new release comes out (`0.8.5+`), **NEVER download and publish the upstream `.ipk` unpatched**, because upstream replaced `_TV_O18/$firmwareVersion$` with `_TV_$chipSetName$/$firmwareVersion$` (which disables hover video previews on `K7LP`) and defaults `forcePreviews` to `"disabled"`.
+- Always run the automated updater and hover-preview patcher script:
+  ```bash
+  python3 /Users/miguelbrito/Development/DS218/webos-repo/scripts/update_youtube_adfree.py --install --push
+  ```
+- What `scripts/update_youtube_adfree.py` does automatically:
+  1. Fetches the Universal Web (`_all.ipk` for webOS 3.0-6.0) asset from `NicholasBly/youtube-webos`.
+  2. Patches `appinfo.json` inside `data.tar.gz` to restore `_TV_O18/$firmwareVersion$` in `vendorExtension.userAgent` and `"wolwowlan": true`.
+  3. Patches `webOSUserScripts/userScript.js` with a version-agnostic bootstrap IIFE that forces `forcePreviews: "force_on"` and writes a valid non-expiring `{data: true, creation, expiration}` envelope across all profile namespaces at startup, 1000ms, and 2600ms.
+  4. Updates `/Users/miguelbrito/Downloads/Software/webOS/`, `webos-repo/packages/`, `webos-repo/manifests/`, `apps.json`, and `api/apps.json` (with `?v=<sha256[:8]>` cache-busters), installs onto the TV, and pushes to GitHub.
 
 ---
 

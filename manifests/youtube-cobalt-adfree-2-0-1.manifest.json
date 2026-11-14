@@ -1,0 +1,15 @@
+{
+  "id": "youtube.leanback.v4",
+  "version": "2.0.1",
+  "type": "native",
+  "title": "YouTube Cobalt AdFree (Starterless v2.0.1)",
+  "appDescription": "Starterless Native Cobalt YouTube with AdBlock & SponsorBlock. Fixes 30-60s undefined/QR code error on webOS 6.0 (55UP77006LB / K7LP / FW 03.53.45).",
+  "iconUri": "https://miigb.github.io/webos-repo/icons/youtube.leanback.v4_2.0.1_arm.png",
+  "sourceUrl": "https://github.com/RF1705/youtube-webos-cobalt-adfree",
+  "rootRequired": false,
+  "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/youtube.leanback.v4_2.0.1_arm.ipk?v=fb245ba5",
+  "ipkHash": {
+    "sha256": "fb245ba5f8f2be2bb980889a29445efcd3e5a07704fbf12ec9874285adc17851"
+  },
+  "ipkSize": 14741026
+}

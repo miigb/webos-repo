@@ -1,13 +1,39 @@
 {
   "paging": {
     "page": 1,
-    "count": 7,
+    "count": 8,
     "maxPage": 1,
-    "itemsTotal": 7,
+    "itemsTotal": 8,
     "prevUrl": null,
     "nextUrl": null
   },
   "packages": [
+    {
+      "id": "youtube-cobalt-adfree-2-0-1",
+      "title": "YouTube Cobalt AdFree (Starterless v2.0.1)",
+      "iconUri": "https://miigb.github.io/webos-repo/icons/youtube.leanback.v4_2.0.1_arm.png",
+      "manifestUrl": "https://miigb.github.io/webos-repo/manifests/youtube-cobalt-adfree-2-0-1.manifest.json?v=fb245ba5",
+      "manifest": {
+        "id": "youtube.leanback.v4",
+        "version": "2.0.1",
+        "type": "native",
+        "title": "YouTube Cobalt AdFree (Starterless v2.0.1)",
+        "appDescription": "Starterless Native Cobalt YouTube with AdBlock & SponsorBlock. Fixes 30-60s undefined/QR code error on webOS 6.0 (55UP77006LB / K7LP / FW 03.53.45).",
+        "iconUri": "https://miigb.github.io/webos-repo/icons/youtube.leanback.v4_2.0.1_arm.png",
+        "sourceUrl": "https://github.com/RF1705/youtube-webos-cobalt-adfree",
+        "rootRequired": false,
+        "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/youtube.leanback.v4_2.0.1_arm.ipk?v=fb245ba5",
+        "ipkHash": {
+          "sha256": "fb245ba5f8f2be2bb980889a29445efcd3e5a07704fbf12ec9874285adc17851"
+        },
+        "ipkSize": 14741026
+      },
+      "pool": "main",
+      "shortDescription": "Starterless Cobalt v2.0.1 for webOS 6.0 (Fixes 30-60s QR code cutoff + AdBlock + SponsorBlock)",
+      "requirements": {
+        "webosRelease": ">=4.0"
+      }
+    },
     {
       "id": "com-vortx-tv-0-4-0",
       "title": "VortX TV",
@@ -38,7 +64,7 @@
       "id": "com-redphx-better-xcloud-6-2-2",
       "title": "Xbox Cloud Gaming",
       "iconUri": "https://miigb.github.io/webos-repo/icons/com.redphx.better-xcloud.png",
-      "manifestUrl": "https://miigb.github.io/webos-repo/manifests/com-redphx-better-xcloud-6-2-2.manifest.json?v=bf6a4c05",
+      "manifestUrl": "https://miigb.github.io/webos-repo/manifests/com-redphx-better-xcloud-6-2-2.manifest.json?v=856d9147",
       "manifest": {
         "id": "com.redphx.better-xcloud",
         "version": "6.2.2",
@@ -48,11 +74,11 @@
         "iconUri": "https://miigb.github.io/webos-repo/icons/com.redphx.better-xcloud.png",
         "sourceUrl": "https://github.com/redphx/better-xcloud",
         "rootRequired": false,
-        "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/com.redphx.better-xcloud_6.2.2_all.ipk?v=bf6a4c05",
+        "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/com.redphx.better-xcloud_6.2.2_all.ipk?v=856d9147",
         "ipkHash": {
-          "sha256": "bf6a4c05f22c305cf12f52406a53de4b62692744ea14ccd612791e5ddc888f4e"
+          "sha256": "856d91478c14df194fa568255ce0903f441a5efdd6919b16d7890cdcc2a2bb28"
         },
-        "ipkSize": 9208
+        "ipkSize": 18532
       },
       "pool": "main",
       "shortDescription": "Xbox Cloud Gaming for LG webOS 6.0+ (Chrome 79 NAS bridge)",
@@ -61,27 +87,27 @@
       }
     },
     {
-      "id": "youtube-leanback-v4-universal-0-8-4",
-      "title": "YouTube AdFree (Universal Web v0.8.4)",
-      "iconUri": "https://miigb.github.io/webos-repo/icons/youtube.leanback.v4_0.8.4_all.png",
-      "manifestUrl": "https://miigb.github.io/webos-repo/manifests/youtube-leanback-v4-universal-0-8-4.manifest.json?v=06fa3fe2",
+      "id": "youtube-leanback-v4-universal-0-8-5",
+      "title": "YouTube AdFree (Universal Web v0.8.5)",
+      "iconUri": "https://miigb.github.io/webos-repo/icons/youtube.leanback.v4_0.8.5_all.png",
+      "manifestUrl": "https://miigb.github.io/webos-repo/manifests/youtube-leanback-v4-universal-0-8-5.manifest.json?v=c4543a5c",
       "manifest": {
         "id": "youtube.leanback.v4",
-        "version": "0.8.4",
+        "version": "0.8.5",
         "type": "web",
-        "title": "YouTube AdFree (Universal Web v0.8.4)",
-        "appDescription": "Working Universal Web release (v0.8.4) for LG webOS 3.0-6.0 with Hover Video Previews (Sound & Resume), AdBlock, SponsorBlock, and webOS 6 Spatial Navigation speedups.",
-        "iconUri": "https://miigb.github.io/webos-repo/icons/youtube.leanback.v4_0.8.4_all.png",
+        "title": "YouTube AdFree (Universal Web v0.8.5)",
+        "appDescription": "Working Universal Web release (v0.8.5) for LG webOS 3.0-6.0 with Hover Video Previews (Sound & Resume), AdBlock, SponsorBlock, and webOS 6 Spatial Navigation speedups.",
+        "iconUri": "https://miigb.github.io/webos-repo/icons/youtube.leanback.v4_0.8.5_all.png",
         "sourceUrl": "https://github.com/NicholasBly/youtube-webos",
         "rootRequired": false,
-        "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/youtube.leanback.v4_0.8.4_all.ipk?v=06fa3fe2",
+        "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/youtube.leanback.v4_0.8.5_all.ipk?v=c4543a5c",
         "ipkHash": {
-          "sha256": "06fa3fe290cde56cae1e182ecc73138790ba59897bfabdf72e3cac437a1423d1"
+          "sha256": "c4543a5c4d1b7cb6b61984943a0a96ee6664d3f706237c524ce027779a0d3100"
         },
-        "ipkSize": 114874
+        "ipkSize": 108874
       },
       "pool": "main",
-      "shortDescription": "Working Universal Web v0.8.4 for webOS 3.0-6.0 (Hover Previews + AdBlock + SponsorBlock)",
+      "shortDescription": "Working Universal Web v0.8.5 for webOS 3.0-6.0 (Hover Previews + AdBlock + SponsorBlock)",
       "requirements": {
         "webosRelease": ">=3.0"
       }

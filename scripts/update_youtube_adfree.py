@@ -198,7 +198,7 @@ def main():
         with open(cpath, "r") as f:
             cat = json.load(f)
         for pkg in cat.get("packages", []):
-            if pkg.get("manifest", {}).get("id") == "youtube.leanback.v4":
+            if pkg.get("manifest", {}).get("id") == "youtube.leanback.v4" and (pkg.get("manifest", {}).get("type") == "web" or "universal" in pkg.get("id", "")):
                 pkg["id"] = f"youtube-leanback-v4-universal-{slug}"
                 pkg["title"] = manifest_obj["title"]
                 pkg["iconUri"] = manifest_obj["iconUri"]
