@@ -44,7 +44,7 @@ All `.ipk` binaries are version-controlled and preserved in:
 | **Lampa** | `lampa.tv` | `2.3.0` | Movie/TV media catalog. Interfaces with Synology TorrServer Matrix (`192.168.1.147:8090`) & Lampa Subtitle Proxy (`192.168.1.147:8095`). |
 | **YouTube Cobalt AdFree (Starterless)** | `youtube.leanback.v4` | `2.0.1` | **Primary YouTube client.** Native ARM Cobalt build (`youtube.leanback.v4_2.0.1_arm.ipk` from `RF1705/youtube-webos-cobalt-adfree`). Starboard native runtime fixes the November 2026 30-60s undefined/QR code error (Google SABR / poToken attestation). Starterless architecture resolves Issue #68 startup crash on K7LP (`55UP77006LB`). Clean uninstall of old YouTube app required before install. *(Universal Web `0.8.5` also maintained in repo as secondary option).* |
 | **Doorbell PiP** | `com.doorbell.pip` | `1.1.0` | Picture-in-picture camera overlay from Home Assistant / Synology media stack. |
-| **Nuvio TV** | `space.nuvio.webos` | `1.6.5` | Lightweight, native media center & streaming library with Stremio add-on ecosystem. |
+| **Nuvio TV** | `space.nuvio.webos` | `1.8.0` | Lightweight, native media center & streaming library with Stremio add-on ecosystem. |
 | **VortX TV** | `com.vortx.tv` | `0.4.0` | Native 10-foot VortX TV streaming app with auto-bootstrapped Stremio Cloud, native Plex (`192.168.1.147:32400`), Synology DS218 Stremio Engine (`192.168.1.147:11470`), and Chrome 79 spatial D-Pad navigation. |
 | **Xbox Cloud Gaming** | `com.redphx.better-xcloud` | `6.2.2` | Xbox Cloud Gaming (Game Pass Ultimate) with real-time Chrome 79 transpilation via Synology NAS bridge (`192.168.1.147:8097`). |
 

@@ -27,7 +27,7 @@ Custom repository for LG Smart TVs running webOS with **Homebrew Channel**.
 | **YouTube AdFree (Universal Web)** | `youtube.leanback.v4_0.8.5_all.ipk` | `0.8.5` | webOS 3.0 - 6.0 (`_all.ipk`) | Universal Web release from `NicholasBly/youtube-webos`, patched with `_TV_O18` UA and non-expiring hover video previews (Sound & Resume). Maintained as secondary lightweight alternative. |
 | **Lampa** | `lampa.tv_2.3.0_all.ipk` | `2.3.0` | Universal webOS | Connected to NAS TorrServer (`:8090`) & Subtitle Proxy (`:8095`) |
 | **Doorbell PiP** | `com.doorbell.pip_1.1.0_all.ipk` | `1.1.0` | Universal webOS | Multi-camera (Ring + Eufy) Picture-in-Picture overlay |
-| **Nuvio TV** | `space.nuvio.webos_1.6.5_all.ipk` | `1.6.5` | Universal webOS | Native media center with Stremio addon support |
+| **Nuvio TV** | `space.nuvio.webos_1.8.0_all.ipk` | `1.8.0` | Universal webOS | Native media center with Stremio addon support |
 | **Homebrew Channel (Custom)** | `org.webosbrew.hbchannel_0.7.3_all.ipk` | `0.7.3` | Universal webOS | Pre-configured with `https://miigb.github.io/webos-repo/api/apps.json` & `webosappclub` |
 
 ---
