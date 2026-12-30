@@ -22,7 +22,6 @@ Custom repository for LG Smart TVs running webOS with **Homebrew Channel**.
 | App | Package File | Version | Architecture / Target | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | **YouTube Cobalt AdFree (Starterless)** | `youtube.leanback.v4_2.0.1_arm.ipk` | `2.0.1` | Native ARM Cobalt | **Primary YouTube client.** Starboard native runtime fixes the November 2026 30-60s undefined/QR code error (Google SABR / poToken attestation). Starterless build resolves Issue #68 startup crash on K7LP (`55UP77006LB`). Clean uninstall required before install. |
-| **VortX TV (Pre-Configured)** | `com.vortx.tv_0.4.0_all.ipk` | `0.4.0` | Universal webOS (Chrome 79+) | Baked-in Stremio Cloud, Synology NAS (`:8095` / `:11470`), and Plex (`:32400`) |
 | **Xbox Cloud Gaming** | `com.redphx.better-xcloud_6.2.2_all.ipk` | `6.2.2` | Universal webOS (Chrome 79+) | Real-time transpilation via Synology NAS bridge (`:8097`/`:8095`) |
 | **YouTube AdFree (Universal Web)** | `youtube.leanback.v4_0.8.5_all.ipk` | `0.8.5` | webOS 3.0 - 6.0 (`_all.ipk`) | Universal Web release from `NicholasBly/youtube-webos`, patched with `_TV_O18` UA and non-expiring hover video previews (Sound & Resume). Maintained as secondary lightweight alternative. |
 | **Lampa** | `lampa.tv_2.3.0_all.ipk` | `2.3.0` | Universal webOS | Connected to NAS TorrServer (`:8090`) & Subtitle Proxy (`:8095`) |

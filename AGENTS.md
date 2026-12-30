@@ -31,31 +31,7 @@
 
 ---
 
-## 2. VortX TV (`com.vortx.tv` `v0.4.0`) Pre-Configured Architecture
-
-`com.vortx.tv` (`v0.4.0`) is pre-configured out of the box so the user never has to type settings on the TV remote:
-- **Streaming Server (`vortx.web.streamingServerUrl`)**: `http://192.168.1.147:11470` (Synology DS218 `rivulet-engine v0.27.1`).
-- **TV Layout Mode (`vortx.tv.force`)**: `"1"`.
-- **Pre-Seeded & Live-Synced Addons (`vortx.web.addons.v1`)**:
-  - Synced automatically on startup from `http://192.168.1.147:8095/api/vortx/bootstrap`:
-    1. `Cinemeta` (`https://v3-cinemeta.strem.io/manifest.json`)
-    2. `My IMDb Watchlist (LG TV Safe)` (`http://192.168.1.147:8095/stremio/imdb/manifest.json`)
-    3. `Synology NAS & Plex Library` (`http://192.168.1.147:8095/stremio/plex/manifest.json`)
-    4. `IMDB Catalogs` (`https://1fe84bc728af-imdb-catalogs.baby-beamup.club/manifest.json`)
-    5. `Anime Kitsu` (`https://anime-kitsu.strem.fun/manifest.json`)
-    6. `NAS Stream Booster (LG TV Safe)` (`http://192.168.1.147:8095/stremio/manifest.json`)
-    7. `Torrentio (LG TV Safe)`
-    8. `TorrentsDB`
-    9. `ThePirateBay+`
-    10. `NAS Subtitles Suite (EN/RU/ES/PT)` (`http://192.168.1.147:8095/stremio/subs/manifest.json`)
-    11. `OpenSubtitles v3`
-    12. `OpenSubtitles PRO (EN/RU/ES/PT)`
-- **2-Way Scrobbling (`window.__vortxScrobble`)**:
-  - Hooks into VortX's `Ht(e,t,i)` progress updater and posts playback progress to `http://192.168.1.147:8095/api/plex/scrobble`, syncing watch history to **Stremio Cloud, Plex, and Trakt**.
-
----
-
-## 3. YouTube AdFree Architecture & Rules (Cobalt v2.0.1 Native vs Universal Web v0.8.5)
+## 2. YouTube AdFree Architecture & Rules (Cobalt v2.0.1 Native vs Universal Web v0.8.5)
 
 ### Primary Client: Starterless Native Cobalt (`v2.0.1` ARM)
 - **Package**: `youtube.leanback.v4_2.0.1_arm.ipk` (upstream: `RF1705/youtube-webos-cobalt-adfree`).
@@ -85,7 +61,7 @@
 
 ---
 
-## 4. Release Checklist for `webos-repo`
+## 3. Release Checklist for `webos-repo`
 
 1. Package with `ares-package --no-minify <app-dir> -o /tmp/`.
 2. Test directly on the TV first:
