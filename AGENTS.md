@@ -61,7 +61,25 @@
 
 ---
 
-## 3. Release Checklist for `webos-repo`
+## 3. Nuvio TV (`space.nuvio.webos`) Mandatory NAS Torrent-Offload Patch
+
+- **Package**: `space.nuvio.webos_<version>_all.ipk` (upstream: `NuvioMedia/NuvioTVSmart`).
+- **Why It Is Mandatory**:
+  - Upstream Nuvio webOS has no external Streaming Server URL setting and boots a local Node.js EngineFS (`space.nuvio.webos.service` on `127.0.0.1:2710`) inside the 1 GB RAM LG TV whenever any addon returns a bare `infoHash`.
+  - Combined RAM usage (`space.nuvio.webos.service` 184-241 MB + `WebAppMgr` 234-283 MB + `starfish-media-pipeline` 77-93 MB) triggers webOS `memchute` kills and `autoReload` restarts every 15-30 minutes, plus `"torrent not available"` errors when the service respawns.
+- **Strict Rule**: **NEVER install or publish an upstream `space.nuvio.webos_*.ipk` unpatched.** Always run the reusable patcher before installing on the TV or committing to `webos-repo`:
+  ```bash
+  python3 /Users/miguelbrito/Development/DS218/webos-repo/scripts/patch_nuvio_nas_resolver.py <upstream.ipk> /tmp/nuvio-patched
+  ```
+- **What `scripts/patch_nuvio_nas_resolver.py` does automatically**:
+  1. Injects `assets/runtime/nas-rivulet-offload.js` (pure ES5, Chrome 38/79 safe) into `index.html`.
+  2. Hooks `WebOsEngineFsResolver.resolve` in both `app.bundle.js` and `app.bundle.legacy.js` and validates syntax via `node --check`.
+  3. Auto-discovers the Synology NAS `:8095` host from Nuvio's installed addons (with `nuvio_nas_bridge_url` `localStorage` override and `http://192.168.1.50:8095` default), probes `/api/rivulet/health` (1.5s timeout), resolves any `infoHash` via `POST /api/rivulet/resolve` -> NAS `:11470`, and falls back to local EngineFS if the NAS is unreachable.
+  4. Repackages the app and both companion services via `ares-package --no-minify`.
+
+---
+
+## 4. Release Checklist for `webos-repo`
 
 1. Package with `ares-package --no-minify <app-dir> -o /tmp/`.
 2. Test directly on the TV first:
