@@ -9,7 +9,7 @@
   "rootRequired": false,
   "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/com.doorbell.pip_1.1.0_all.ipk?v=eea828b7",
   "ipkHash": {
-    "sha256": "eea828b7a33a38bd88cacbbe76917e445b4c572dd98a802957722a9ec1ff6183"
+    "sha256": "f542663ade383e9b3b31be6551064077b7103bc0b6d16148c155df6c9b7b7310"
   },
-  "ipkSize": 26874
+  "ipkSize": 26756
 }

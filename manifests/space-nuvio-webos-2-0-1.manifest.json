@@ -7,9 +7,9 @@
   "iconUri": "https://miigb.github.io/webos-repo/icons/space.nuvio.webos.png",
   "sourceUrl": "https://github.com/NuvioMedia/NuvioTVSmart",
   "rootRequired": false,
-  "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/space.nuvio.webos_2.0.1_all.ipk?v=9eb8ddcc",
+  "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/space.nuvio.webos_2.0.1_all.ipk?v=a8db944e",
   "ipkHash": {
-    "sha256": "9eb8ddcc900b9822641b7ecde10e1597e829f3732f91c535ef18d7c878d22e2a"
+    "sha256": "a8db944ea59365fd048003c61db3d6a4af30f22c0d5f75364c40617caca06627"
   },
-  "ipkSize": 18341250
+  "ipkSize": 18322266
 }

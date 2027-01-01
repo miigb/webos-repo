@@ -27,7 +27,7 @@ If a webOS system update or Developer Mode session expiration wipes your apps:
 | **Model** | LG 55UP77006LB |
 | **webOS SDK Version** | 6.5.3 (board: `K7LP_DVB_EU`) |
 | **Firmware** | 03.53.45 |
-| **IP Address** | `192.168.1.144` *(MAC `70:97:41:b6:ae:f0`, fallback `.137`/`.132`)* (Wireless) |
+| **IP Address** | `192.168.1.153` *(MAC `70:97:41:b6:ae:f0`, fallback `.144`/`.137`/`.132`)* (Wireless) |
 | **SSH Port** | `9922` (User: `prisoner`) |
 | **Key Server Port** | `9991` (HTTP endpoint `/webos_rsa`) |
 
@@ -41,11 +41,11 @@ All `.ipk` binaries are version-controlled and preserved in:
 | App Name | Package ID | Version | Description & Notes |
 | :--- | :--- | :--- | :--- |
 | **Homebrew Channel** | `org.webosbrew.hbchannel` | `0.7.3` | Sideload installer. **Custom-repacked** with `https://miigb.github.io/webos-repo/api/apps.json` (`https://github.com/miigb/webos-repo`) and `https://webosappclub.github.io` pre-configured into default repositories. |
-| **Lampa** | `lampa.tv` | `2.3.0` | Movie/TV media catalog. Interfaces with Synology TorrServer Matrix (`192.168.1.147:8090`) & Lampa Subtitle Proxy (`192.168.1.147:8095`). |
+| **Lampa** | `lampa.tv` | `2.3.0` | Movie/TV media catalog. Interfaces with Synology TorrServer Matrix (`192.168.1.50:8090`) & Lampa Subtitle Proxy (`192.168.1.50:8095`). |
 | **YouTube Cobalt AdFree (Starterless)** | `youtube.leanback.v4` | `2.0.1` | **Primary YouTube client.** Native ARM Cobalt build (`youtube.leanback.v4_2.0.1_arm.ipk` from `RF1705/youtube-webos-cobalt-adfree`). Starboard native runtime fixes the November 2026 30-60s undefined/QR code error (Google SABR / poToken attestation). Starterless architecture resolves Issue #68 startup crash on K7LP (`55UP77006LB`). Clean uninstall of old YouTube app required before install. *(Universal Web `0.8.5` also maintained in repo as secondary option).* |
 | **Doorbell PiP** | `com.doorbell.pip` | `1.1.0` | Picture-in-picture camera overlay from Home Assistant / Synology media stack. |
 | **Nuvio TV** | `space.nuvio.webos` | `2.0.1` | Lightweight, native media center & streaming library with Stremio add-on ecosystem. |
-| **Xbox Cloud Gaming** | `com.redphx.better-xcloud` | `6.2.2` | Xbox Cloud Gaming (Game Pass Ultimate) with real-time Chrome 79 transpilation via Synology NAS bridge (`192.168.1.147:8097`). |
+| **Xbox Cloud Gaming** | `com.redphx.better-xcloud` | `6.2.2` | Xbox Cloud Gaming (Game Pass Ultimate) with real-time Chrome 79 transpilation via Synology NAS bridge (`192.168.1.50:8097`). |
 
 ---
 
@@ -86,7 +86,7 @@ In November 2026, Google activated strict server-side SABR streaming enforcement
 * **Root Cause:** The desktop app tries to fetch the RSA private key over HTTP from `http://<TV_IP>:9991/webos_rsa`. On macOS, TCP streaming/socket handling in the app frequently causes this request to time out or fail to parse.
 * **Fix:** The key is fetched directly via `curl` and decrypted with the passphrase:
   ```bash
-  curl -s "http://192.168.1.137:9991/webos_rsa" -o /tmp/webos_rsa_enc
+  curl -s "http://192.168.1.153:9991/webos_rsa" -o /tmp/webos_rsa_enc
   openssl rsa -in /tmp/webos_rsa_enc -passin "pass:<PASSPHRASE>" -traditional -out ~/.ssh/tv_webos
   chmod 600 ~/.ssh/tv_webos
   ```
@@ -97,7 +97,7 @@ In November 2026, Google activated strict server-side SABR streaming enforcement
 * **Fix:** Configured in `~/.ssh/config`:
   ```ssh-config
   Host lg-tv
-    HostName 192.168.1.137
+    HostName 192.168.1.153
     Port 9922
     User prisoner
     IdentityFile ~/.ssh/tv_webos
@@ -140,7 +140,7 @@ If you ever prefer the graphical **webOS Dev Manager** desktop app:
 1. Open the app and click **Add Device** (or edit existing `tv`).
 2. Set:
    - **Name:** `tv`
-   - **Host:** `192.168.1.137`
+   - **Host:** `192.168.1.153`
    - **Port:** `9922`
    - **Username:** `prisoner`
    - **Authentication:** Switch from `Dev Mode` to **`SSH Key`** (or `Private Key`).

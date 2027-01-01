@@ -1,7 +1,7 @@
 # AGENTS.md — LG webOS Homebrew Repository & Packaging Rules
 
 > **MANDATORY INSTRUCTIONS FOR ALL AI MODELS**
-> Read these rules carefully before modifying or packaging any `.ipk` application for the user's LG Smart TV (`55UP77006LB`, `webOS 6.5.3` / `Chrome 79` at `192.168.1.137`).
+> Read these rules carefully before modifying or packaging any `.ipk` application for the user's LG Smart TV (`55UP77006LB`, `webOS 6.5.3` / `Chrome 79` at `192.168.1.153`).
 
 ---
 
@@ -27,7 +27,7 @@
      - `crypto.randomUUID()` (undefined on non-secure `file://` origins)
      - `Object.hasOwn()`, `String.prototype.replaceAll()`, `Array.prototype.at()`
 5. **Allow `http://` LAN Addon & Media URLs**:
-   - Replace strict `/^https:\/\//i` regex validators with `/^https?:\/\//i` so local Synology NAS endpoints (`http://192.168.1.147:8095/...`, `http://192.168.1.147:11470/...`, `http://192.168.1.147:32400/...`) work natively.
+   - Replace strict `/^https:\/\//i` regex validators with `/^https?:\/\//i` so local Synology NAS endpoints (`http://192.168.1.50:8095/...`, `http://192.168.1.50:11470/...`, `http://192.168.1.50:32400/...`) work natively.
 
 ---
 
@@ -66,7 +66,7 @@
 1. Package with `ares-package --no-minify <app-dir> -o /tmp/`.
 2. Test directly on the TV first:
    ```bash
-   ares-setup-device -m tv -i "host=192.168.1.144"
+   ares-setup-device -m tv -i "host=192.168.1.153"
    ares-install -d tv /tmp/<package>.ipk
    ares-launch -d tv <app-id>
    ```

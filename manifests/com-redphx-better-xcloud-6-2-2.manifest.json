@@ -9,7 +9,7 @@
   "rootRequired": false,
   "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/com.redphx.better-xcloud_6.2.2_all.ipk?v=856d9147",
   "ipkHash": {
-    "sha256": "856d91478c14df194fa568255ce0903f441a5efdd6919b16d7890cdcc2a2bb28"
+    "sha256": "85c12d06a7c920fd30a68522fb8bb7a25e50419c2bb8d5260b66f18f645c8b8c"
   },
-  "ipkSize": 18532
+  "ipkSize": 18530
 }
