@@ -139,24 +139,24 @@
       }
     },
     {
-      "id": "space-nuvio-webos-1-8-0",
+      "id": "space-nuvio-webos-2-0-1",
       "title": "Nuvio TV",
       "iconUri": "https://miigb.github.io/webos-repo/icons/space.nuvio.webos.png",
-      "manifestUrl": "https://miigb.github.io/webos-repo/manifests/space-nuvio-webos-1-8-0.manifest.json?v=8af63d54",
+      "manifestUrl": "https://miigb.github.io/webos-repo/manifests/space-nuvio-webos-2-0-1.manifest.json?v=9eb8ddcc",
       "manifest": {
         "id": "space.nuvio.webos",
-        "version": "1.8.0",
+        "version": "2.0.1",
         "type": "web",
         "title": "Nuvio TV",
         "appDescription": "Lightweight, native alternative to Kodi / Stremio for smart TVs. Bring your sources together in one TV library with full Stremio addon and plugin support.",
         "iconUri": "https://miigb.github.io/webos-repo/icons/space.nuvio.webos.png",
         "sourceUrl": "https://github.com/NuvioMedia/NuvioTVSmart",
         "rootRequired": false,
-        "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/space.nuvio.webos_1.8.0_all.ipk?v=8af63d54",
+        "ipkUrl": "https://raw.githubusercontent.com/miigb/webos-repo/main/packages/space.nuvio.webos_2.0.1_all.ipk?v=9eb8ddcc",
         "ipkHash": {
-          "sha256": "8af63d54dc34ff1b6fdc05a7dafb8c861a195233348797050a7240fbd35a05bc"
+          "sha256": "9eb8ddcc900b9822641b7ecde10e1597e829f3732f91c535ef18d7c878d22e2a"
         },
-        "ipkSize": 17754214
+        "ipkSize": 18341250
       },
       "pool": "main",
       "shortDescription": "Lightweight media center & Stremio streaming for webOS",
